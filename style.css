@@ -1,6 +1,13 @@
+@font-face {
+  font-family: "Raleway";
+  src: url("./fonts/Raleway-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root { --ink:#12294a; --orange:#f36032; --line:#d6d9da }
 * { box-sizing:border-box }
-body { margin:auto; width:min(86%,1120px); background:#faf9f5; color:var(--ink); font:16px Arial,sans-serif }
+body { margin:auto; width:min(86%,1120px); background:#faf9f5; color:var(--ink); font:16px "Raleway",Arial,sans-serif }
 header, nav, footer, .links, .button, .label { display:flex; align-items:center }
 header, footer { justify-content:space-between }
 header { height:88px; border-bottom:1px solid var(--line) }
@@ -14,7 +21,7 @@ nav [aria-current] { border-color:var(--orange) }
 #about, article { display:grid; grid-template-columns:1fr 1fr; align-items:center }
 #about { padding:52px 0; border-bottom:1px solid var(--line) }
 img { display:block; width:100% }
-.label { text-transform:uppercase; font:bold 13px monospace; letter-spacing:1.6px; gap:13px }
+.label { text-transform:uppercase; font-weight:bold; font-size:13px; letter-spacing:1.6px; gap:13px }
 .label:before { content:''; width:34px; height:3px; background:var(--orange) }
 h1,h2,h3 { margin:0; letter-spacing:-.055em }
 h1 { font-size:clamp(60px,8.2vw,110px); margin:18px 0 14px }
