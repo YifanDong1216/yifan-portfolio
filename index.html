@@ -3,62 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js"></script>
   <title>Yifan Dong | Business Analytics Portfolio</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
   <script defer src="site.js"></script>
+  <script defer src="motion.js"></script>
 </head>
-<body class="home"><script defer src="motion.js"></script>
-<header>
-  <a class="logo" href="#about" aria-label="Yifan Dong">YD<span>.</span></a>
-  <nav aria-label="Main">
-    <a href="#about" aria-current="location">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-<main>
-  <section id="about">
-    <div>
-      <div class="label">Business Analytics Portfolio</div>
-      <h1>Yifan Dong<span>.</span></h1>
-      <p>MS in Business Analytics<br>University of Illinois Urbana-Champaign</p>
-      <a class="button" href="#projects">View projects <b>↓</b></a>
+<body class="index">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="pill" aria-label="Main">
+    <a class="brand" href="index.html" aria-label="Back to homepage"><span class="avatar" aria-hidden="true">
+        <img src="assets/memoji/memoji-day.png" alt="">
+        <img src="assets/memoji/memoji-night.png" alt="">
+      </span>Yifan</a>
+    <button hidden class="theme" aria-label="Night mode" aria-pressed="false">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <mask id="phase"><rect width="40" height="40" fill="white"/><circle cx="26" cy="14" r="12"/></mask>
+        <circle cx="20" cy="20" r="14" fill="currentColor" mask="url(#phase)"/>
+        <path d="M20 2v4M20 34v4M2 20h4M34 20h4M7 7l3 3M30 30l3 3M7 33l3-3M30 10l3-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button hidden class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 9H27M5 16H27M5 23H27"/></svg>
+    </button>
+    <div id="links">
+      <a href="about.html">About Me</a>
+      <a href="projects.html">Projects</a>
+      <a href="hobbies.html">Hobbies</a>
+      <a href="contact.html">Contact</a>
     </div>
-    <img src="analytics.svg" alt="">
+  </nav>
+  <main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="stars" aria-hidden="true"></div>
+    <img class="sun" src="assets/illustrations/sun.svg" alt="">
+    <img class="plane" src="assets/illustrations/plane.svg" alt="">
+    <div class="intro">
+      <span class="avatar" aria-hidden="true">
+        <img src="assets/memoji/memoji-day.png" alt="">
+        <img src="assets/memoji/memoji-night.png" alt="">
+      </span>
+      <p class="hello">Hi, I'm Yifan!</p>
+      <h1 id="name">Yifan Dong</h1>
+      <svg class="underline" viewBox="0 0 400 30" aria-hidden="true">
+        <path d="M6 22Q163 -5 394 14Q236 9 85 26" fill="none" stroke="#ff7028" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <p class="bio">A business analytics graduate student at the University of Illinois Urbana-Champaign, curious about data, people, and everything in between.</p>
+    </div>
+    <a class="scroll" href="#explore" aria-label="Explore the portfolio">
+      <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M30 12Q32 30 30 47M16 32L30 47L44 32"/>
+      </svg>
+    </a>
   </section>
-  <section id="projects">
-    <h2>Projects</h2>
-    <article>
-      <img src="homes.svg" alt="">
-      <div>
-        <div class="label">Data Analytics</div>
-        <h3>College-Town Home Sales</h3>
-        <p>How do home prices and sales volumes vary across 18 cities and towns near 11 U.S. campuses?</p>
-        <p>Choose a campus area on the interactive site, or compare two cities side by side. Try filtering for three-bedroom homes sold in the same year to compare median prices and sales counts.</p>
-        <details>
-          <summary>Which city had the highest median price?</summary>
-          <p>Davis, California, led at $889,000. The analysis included 35,371 sales priced from $10,000 to $5 million.</p>
-        </details>
-        <div class="links">
-          <a class="button" href="https://yifandong1216.github.io/campustown-home-sales-site/">Live project <i aria-hidden="true"></i></a>
-          <a href="https://github.com/YifanDong1216/campustown-home-sales-site">GitHub <i aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </article>
-    <article>
-      <img src="assets/fortune-1000/sector.jpg" alt="Tableau treemap of Fortune 1000 companies by sector" loading="lazy">
-      <div>
-        <div class="label">Tableau</div>
-        <h3>Fortune 1000 Visualization</h3>
-        <p>Explore how companies compare by profit, sector, and location in the 2021 Fortune 1000 dataset.</p>
-        <div class="links"><a class="button" href="projects/fortune-1000.html">View case study <i aria-hidden="true"></i></a></div>
-      </div>
-    </article>
+  <section class="destinations" aria-label="Explore" id="explore">
+    <a href="about.html">
+      <img src="assets/illustrations/about.svg" alt="" width="240" height="200">
+      <h2>About Me</h2>
+      <p>A little about who I am.</p>
+      <span aria-hidden="true"></span>
+    </a>
+    <a href="projects.html">
+      <img src="assets/illustrations/projects.svg" alt="" width="240" height="200">
+      <h2>Projects</h2>
+      <p>Turning curiosity into insights.</p>
+      <span aria-hidden="true"></span>
+    </a>
+    <a href="hobbies.html">
+      <img src="assets/illustrations/hobbies.svg" alt="" width="240" height="200">
+      <h2>Hobbies</h2>
+      <p>Life beyond the numbers.</p>
+      <span aria-hidden="true"></span>
+    </a>
+    <a href="contact.html">
+      <img src="assets/illustrations/contact.svg" alt="" width="240" height="200">
+      <h2>Contact</h2>
+      <p>Let's start a conversation.</p>
+      <span aria-hidden="true"></span>
+    </a>
   </section>
-</main>
-<footer id="contact">
-  <div><h2>Contact</h2><p>Contact link coming soon.</p></div>
-  <a href="#about">Back to top ↑</a>
-</footer>
+  </main>
 </body>
 </html>
