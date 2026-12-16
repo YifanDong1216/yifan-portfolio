@@ -10,10 +10,16 @@ This ACCY 593 portfolio introduces my work through business questions and intera
 
 [Read the project source and methods](https://github.com/YifanDong1216/campustown-home-sales-site)
 
+## Fortune 1000 Tableau Visualization
+
+[Read the case study](projects/fortune-1000.html) to compare company profits, margins, sectors and headquarters locations. Select any of the four findings to jump to its chart.
+
 ## View or update the portfolio
 
 Open `index.html` in a browser. No build or installation is required.
 
-Each project is an independent `article` in the Projects section. Repeat it for each confirmed item, replacing the illustration, category, title, question, exploration steps, finding and links. Omit any optional details or links that do not apply. The list has no fixed limit. Update the Contact footer when a preferred link is available.
+Each project is an independent `article` in [projects.html](projects.html). Repeat one for each confirmed project, updating the linked preview, alternative text, tools, title, business question, approach, finding and links. Numbering and alternating layouts are automatic.
+
+For a detail page under `projects/`, follow the navigation and relative paths in `projects/fortune-1000.html`. Load `../theme.js` before the stylesheets, `../portfolio.css` after page styles and `../site.js` with defer. The theme defaults to day and remembers the visitor’s selection in local storage. Reuse the paired avatar images with the `avatar` class for theme switching.
 
 For GitHub Pages, merge into main and choose **Settings → Pages → Deploy from a branch → main → / (root) → Save**.
