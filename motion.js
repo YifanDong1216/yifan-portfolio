@@ -8,10 +8,12 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
       const n = target.querySelector('[data-end]')
       if (!n) continue
       const final = n.textContent, start = performance.now()
+      const precision = final.includes('.') ? 1 : 0
+      const suffix = final.endsWith('%') ? '%' : ''
       function count(t) {
         const p = Math.min(1, Math.max(0,(t-start)/1250))
         if (p===1 || reduced.matches) { n.textContent=final; return }
-        n.textContent = (Number(n.dataset.end)*(1-(1-p)**3)).toFixed(1)+'%'
+        n.textContent = (Number(n.dataset.end)*(1-(1-p)**3)).toFixed(precision)+suffix
         requestAnimationFrame(count)
       }
       count(start)

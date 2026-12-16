@@ -275,3 +275,4 @@ article:nth-of-type(even) .preview img { transform:rotate(3deg) }
   .preview img { transition:transform .45s }
   .switching :is(.notebook,.preview),.switching .portrait::before { transition:background-color .55s }
 }
+.preview.awg-preview { background:var(--sage) }
