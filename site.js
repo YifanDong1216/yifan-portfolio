@@ -8,13 +8,13 @@ function followLegacyLink() {
 followLegacyLink();
 window.addEventListener('hashchange', followLegacyLink);
 
-const menu = document.querySelector('.pill button');
+const menu = document.querySelector('.menu');
 const mobile = matchMedia('(max-width: 660px)');
 menu.hidden = false;
 
 function setMenu(open) {
   menu.setAttribute('aria-expanded', String(open));
-  menu.textContent = open ? 'Close' : 'Menu';
+
 }
 
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
@@ -30,3 +30,34 @@ for (const event of ['click', 'focusin']) {
     if (!e.target.closest('.pill')) setMenu(false);
   });
 }
+
+const root = document.documentElement;
+const toggle = document.querySelector('.theme');
+function displayTheme(night) {
+  root.dataset.theme = night ? 'night' : 'day';
+  toggle.setAttribute('aria-pressed', String(night));
+}
+
+toggle.hidden = false;
+displayTheme(root.dataset.theme === 'night');
+toggle.addEventListener('click', () => {
+  root.classList.add('switching');
+  displayTheme(root.dataset.theme !== 'night');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.avatar').forEach(avatar => {
+      avatar.animate([{translate:'0 0'}, {translate:'0 -5%'}, {translate:'0 0'}], 540);
+    });
+  }
+  try {
+    localStorage.setItem('portfolio-theme', root.dataset.theme);
+  } catch {
+    // The switch still works for the current page.
+  }
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    try {
+      displayTheme(localStorage.getItem('portfolio-theme') === 'night');
+    } catch { /* Keep the current theme. */ }
+  }
+});

@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme.js"></script>
   <title>Contact | Yifan Dong</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio.css">
@@ -12,8 +13,20 @@
 <body class="contact">
   <a class="skip" href="#main">Skip to content</a>
   <nav class="pill" aria-label="Main">
-    <a class="brand" href="index.html" aria-label="Yifan Dong home">YD</a>
-    <button hidden aria-expanded="false" aria-controls="links">Menu</button>
+    <a class="brand" href="index.html" aria-label="Back to homepage"><span class="avatar" aria-hidden="true">
+        <img src="assets/memoji/memoji-day.png" alt="">
+        <img src="assets/memoji/memoji-night.png" alt="">
+      </span>Yifan</a>
+    <button hidden class="theme" aria-label="Night mode" aria-pressed="false">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <mask id="phase"><rect width="40" height="40" fill="white"/><circle cx="26" cy="14" r="12"/></mask>
+        <circle cx="20" cy="20" r="14" fill="currentColor" mask="url(#phase)"/>
+        <path d="M20 2v4M20 34v4M2 20h4M34 20h4M7 7l3 3M30 30l3 3M7 33l3-3M30 10l3-3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button hidden class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
+      <svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 9H27M5 16H27M5 23H27"/></svg>
+    </button>
     <div id="links">
       <a href="about.html">About Me</a>
       <a href="projects.html">Projects</a>
