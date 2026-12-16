@@ -66,7 +66,7 @@
 .hobbies dialog { background:#201713fa; color:#fff6da; width:100%; max-width:none; height:100%; max-height:none; border:0; padding:12px; touch-action:pan-y }
 .hobbies dialog[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:10px }
 .hobbies dialog>button { justify-self:end }
-.hobbies dialog img { height:100%; object-fit:contain; min-height:0 }
+.hobbies dialog img { user-select:none; height:100%; object-fit:contain; min-height:0 }
 .hobbies dialog output { max-width:50vw }
 .hobbies dialog button:focus-visible { outline-color:#ffca32 }
 html:has(dialog[open]) { overflow:hidden }

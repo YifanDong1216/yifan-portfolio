@@ -57,3 +57,9 @@ copy.addEventListener('click', async () => {
     status.textContent = 'Address selected. Use your device’s Copy command.';
   }
 });
+
+// Remove visitor text even if the browser keeps this page in its back/forward cache.
+window.addEventListener('pagehide', () => {
+  input.value = '';
+  log.querySelector('.mine')?.remove();
+});
