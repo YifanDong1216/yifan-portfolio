@@ -69,3 +69,21 @@ footer { border-top:1px solid var(--line); flex-wrap:wrap; gap:12px }
   letter-spacing: normal;
   overflow-wrap: anywhere;
 }
+
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .enter{animation:rise .78s cubic-bezier(.2,.75,.25,1) both}
+ @keyframes rise{from{opacity:.35;transform:translateY(26px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+ @supports (animation-timeline:view()){
+  .finding figure.enter,article.enter{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 32%}
+ }
+ .button,.stats a{transition:transform .25s,background .25s}
+ .button:hover,.stats a:hover{transform:translateY(-4px)}
+}
+body.home{background:linear-gradient(#fff5e2,#fffaf1 45%,#e4eeea);width:100%;padding:0 6%;--ink:#30261e}
+.home header,.home main,.home footer{max-width:1160px;margin:auto}
+.home .button{border-radius:99px}
+.home #about{background:radial-gradient(ellipse at 76% 52%,#ffba86,transparent 39%);min-height:70svh}
+.home article{background:#fffdf7;border-radius:32px}
+.home article+article{background:#c4deda}
+.home article img{border-radius:24px}
