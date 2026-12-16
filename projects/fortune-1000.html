@@ -1,2 +1,141 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fortune 1000 Visualization | Yifan Dong</title><link rel="stylesheet" href="../style.css"><style>
-*{box-sizing:border-box}body{width:auto;margin:0;color:#281e16;background:#faf0d6;font:1rem/1.65 system-ui,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.wrap{width:min(100% - 2.5rem,73rem);margin:auto}header{display:block;height:auto;border:0;background:#ff793c;padding:1.2rem 0 4.75rem}nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:3.5rem;font-size:.9rem;font-weight:650}h1,h2{font-family:var(--heading-font);line-height:1.06;margin:0;letter-spacing:normal}h1{font-size:clamp(2.65rem,9vw,7.2rem);font-weight:400;max-width:12ch}h2{font-size:clamp(1.85rem,4.5vw,3.25rem);font-weight:400}.tag{font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em}.lede{font-size:clamp(1.06rem,2vw,1.5rem);max-width:44ch}.meta{display:flex;gap:.75rem 2rem;flex-wrap:wrap;font-size:.88rem;font-weight:650}section{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid #2b201633}section:nth-child(even){background:#a4c5c7}.intro p{max-width:65ch}.finding .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);align-items:start;gap:clamp(1.2rem,4vw,3.4rem)}figure{margin:0;background:#fffdf7;padding:.6rem;border:1px solid #281e1640}figure a,figure img{display:block;width:100%;height:auto}figcaption{padding:.65rem .2rem .15rem;font-size:.83rem}figcaption span{display:block;font-size:.78rem}footer{display:block;background:#302218;color:#faf0d6;padding:2rem 0}footer p{color:inherit;margin:.3rem 0}@media(max-width:720px){.finding .wrap{grid-template-columns:1fr}nav{padding-bottom:2.25rem}header{padding-bottom:2.75rem}}</style></head><body><header><div class="wrap"><nav aria-label="Portfolio"><strong>Yifan Dong</strong><a href="../index.html#projects">All projects</a></nav><p class="tag">Tableau case study</p><h1>Fortune 1000 Visualization</h1><p class="lede">How do America’s largest companies compare by profit, industry, and location?</p><p class="meta"><span>2021 dataset</span><span>1,000 company records</span><span>ACCY 593</span></p></div></header><main><section class="intro"><div class="wrap"><h2>From company rankings to industry patterns</h2><p>I built Tableau views at the company, sector, and state levels. I used sorted bars for rankings, a treemap for industry representation, a filled map for geographic concentration, and a scatterplot to compare rank with profit margin.</p></div></section><section class="finding"><div class="wrap"><div><h2>Who led on profit?</h2><p>Berkshire Hathaway topped the workbook’s profit ranking, followed by Apple and Microsoft. The horizontal bars make the distance between the leaders easy to compare.</p></div><figure><a href="../assets/fortune-1000/profit.jpg" download="tableau-profit.jpg" aria-label="Download full-size chart"><img src="../assets/fortune-1000/profit.jpg" alt="Tableau horizontal bars ranking the 20 most profitable companies" width="1790" height="1275"></a><figcaption>Reported profit values use the workbook’s scale. <span>Click image to download.</span></figcaption></figure></div></section><section class="finding"><div class="wrap"><div><h2>Which industries were most represented?</h2><p>Financials accounted for 162 of the 1,000 companies. Energy and Technology tied at 109 each. Each rectangle in the treemap represents a sector, with area sized by company count.</p></div><figure><a href="../assets/fortune-1000/sector.jpg" download="tableau-sector.jpg" aria-label="Download full-size chart"><img src="../assets/fortune-1000/sector.jpg" alt="Tableau treemap of Fortune 1000 company counts by sector" width="1790" height="1275"></a><figcaption>Financials represented 16.2% of the dataset. <span>Click image to download.</span></figcaption></figure></div></section><section class="finding"><div class="wrap"><div><h2>Where were the companies concentrated?</h2><p>California had 121 companies, Texas had 95, and New York had 89. Together, these states accounted for 305 companies, or 30.5% of the dataset.</p></div><figure><a href="../assets/fortune-1000/states.jpg" download="tableau-states.jpg" aria-label="Download full-size chart"><img src="../assets/fortune-1000/states.jpg" alt="Tableau filled map of company counts by state" width="1790" height="1275"></a><figcaption>Darker blue indicates a higher company count. Map attribution appears in the original view. <span>Click image to download.</span></figcaption></figure></div></section><section class="finding"><div class="wrap"><div><h2>How did margins vary among the top 100?</h2><p>The scatterplot pairs Fortune rank with profit margin and uses color to distinguish sectors. Berkshire Hathaway and Pfizer sit near the upper end of the plot despite appearing at different ranks.</p></div><figure><a href="../assets/fortune-1000/margin.jpg" download="tableau-margin.jpg" aria-label="Download full-size chart"><img src="../assets/fortune-1000/margin.jpg" alt="Tableau scatterplot of profit margin and rank among the top 100 companies" width="1790" height="1275"></a><figcaption>Profit margins are shown as decimals. For example, 0.30 represents 30%. <span>Click image to download.</span></figcaption></figure></div></section></main><footer><div class="wrap"><p>Data source <cite>fortune-1000-2021.csv</cite>, as used in the course Tableau workbook.</p><p>Visuals from the original Tableau worksheets.</p></div></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fortune 1000 Visualization | Yifan Dong</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+*{box-sizing:border-box}body{width:auto;margin:0;color:#281e16;background:#faf0d6;font:1rem/1.65 Raleway,sans-serif}a{color:inherit}a:focus-visible{outline:3px solid currentColor;outline-offset:5px}.wrap{width:min(100% - 2.5rem,73rem);margin:auto}header{display:block;height:auto;border:0;background:#ff793c;padding:1.2rem 0 4.75rem}nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:3.5rem;font-size:.9rem;font-weight:650}h1,h2{font-family:var(--heading-font);line-height:1.06;margin:0;letter-spacing:normal}h1{font-size:clamp(2.65rem,9vw,7.2rem);font-weight:400;max-width:12ch}h2{font-size:clamp(1.85rem,4.5vw,3.25rem);font-weight:400}.tag{font-size:.82rem;font-weight:750;text-transform:uppercase;letter-spacing:.12em}.lede{font-size:clamp(1.06rem,2vw,1.5rem);max-width:44ch}.meta{display:flex;gap:.75rem 2rem;flex-wrap:wrap;font-size:.88rem;font-weight:650}section{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid #2b201633}section:nth-child(even){background:#a4c5c7}.intro p{max-width:65ch}.finding .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);align-items:start;gap:clamp(1.2rem,4vw,3.4rem)}figure{margin:0;background:#fffdf7;padding:.6rem;border:1px solid #281e1640}figure a,figure img{display:block;width:100%;height:auto}figcaption{padding:.65rem .2rem .15rem;font-size:.83rem}figcaption span{display:block;font-size:.78rem}footer{display:block;background:#302218;color:#faf0d6;padding:2rem 0}footer p{color:inherit;margin:.3rem 0}@media(max-width:720px){.finding .wrap{grid-template-columns:1fr}nav{padding-bottom:2.25rem}header{padding-bottom:2.75rem}}</style>
+<style>
+p,span{color:inherit}header{background:radial-gradient(ellipse at 90% 95%,#ffe7a6,transparent 52%),#ff844b}
+h1{max-width:none;font-size:clamp(1.9rem,8.3vw,7rem)}
+h2{font-size:clamp(1.8rem,3.25vw,3rem)}
+.intro{background:#fffcf4}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw;margin:2rem 0}
+.stats a{display:grid;align-content:center;padding:1.7rem .35rem;text-align:center;background:white;border:1px solid #dededa;border-radius:20px;font-size:.92rem}
+.stats b{font:clamp(1.6rem,3.7vw,3.8rem) var(--heading-font);color:#3959b0}
+.stats a:hover{background:#edf3ff;text-decoration:none}
+figure{border-radius:20px;overflow:hidden}figure img{border-radius:12px;cursor:zoom-in}
+.finding .wrap>div:before{content:attr(data-label);display:block;font-size:.8rem;font-weight:800;letter-spacing:.15em;margin-bottom:1.2rem}
+@media(min-width:960px){.finding .wrap>div{position:sticky;top:8vh}}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stats a{font-size:.8rem}}
+dialog{padding:10px;border:none;border-radius:14px}dialog::backdrop{background:#20170edb}dialog img{max-height:80vh;width:auto;max-width:88vw}button{font:inherit;background:#302218;color:white;border:0;border-radius:30px;padding:.4rem 1rem;cursor:pointer}
+</style>
+<script defer src="../motion.js">
+</script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav aria-label="Portfolio">
+<strong>Yifan Dong</strong>
+<a href="../index.html#projects">All projects</a>
+</nav>
+<p class="tag">Tableau case study</p>
+<h1>Fortune 1000 Visualization</h1>
+<p class="lede">How do America’s largest companies compare by profit, industry, and location?</p>
+<p class="meta">
+<span>2021 dataset</span>
+<span>1,000 company records</span>
+<span>ACCY 593</span>
+</p>
+</div>
+</header>
+<main>
+<section class="intro">
+<div class="wrap">
+<h2>Four findings from the Fortune 1000</h2>
+<div class="stats">
+<a href="#profit" aria-label="47.3% Berkshire’s profit lead over Apple">
+<b data-end="47.3">47.3%</b>Berkshire’s profit lead over Apple</a>
+<a href="#sector" aria-label="16.2% Companies in financials">
+<b data-end="16.2">16.2%</b>Companies in financials</a>
+<a href="#states" aria-label="30.5% Companies in CA, TX & NY">
+<b data-end="30.5">30.5%</b>Companies in CA, TX & NY</a>
+<a href="#margin" aria-label="31.5% Pfizer’s profit margin">
+<b data-end="31.5">31.5%</b>Pfizer’s profit margin</a>
+</div>
+<p>I built Tableau views at the company, sector, and state levels. I used sorted bars for rankings, a treemap for industry representation, a filled map for geographic concentration, and a scatterplot to compare rank with profit margin.</p>
+</div>
+</section>
+<section class="finding" id="profit">
+<div class="wrap">
+<div data-label="01 / PROFIT">
+<h2>Who led on profit?</h2>
+<p>Berkshire Hathaway topped the workbook’s profit ranking, followed by Apple and Microsoft. Berkshire reported 81,417 against Apple’s 55,256 in the workbook. Dividing the difference by Apple’s profit gives Berkshire a 47.3% lead.</p>
+</div>
+<figure>
+<a href="../assets/fortune-1000/profit.jpg" aria-label="Enlarge chart">
+<img src="../assets/fortune-1000/profit.jpg" alt="Tableau horizontal bars ranking the 20 most profitable companies" width="1790" height="1275">
+</a>
+<figcaption>Reported profit values use the workbook’s scale. <span>Select chart to enlarge.</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="finding" id="sector">
+<div class="wrap">
+<div data-label="02 / SECTOR">
+<h2>Which industries were most represented?</h2>
+<p>Financials accounted for 162 of the 1,000 companies. Energy and Technology tied at 109 each. Each rectangle in the treemap represents a sector, with area sized by company count.</p>
+</div>
+<figure>
+<a href="../assets/fortune-1000/sector.jpg" aria-label="Enlarge chart">
+<img src="../assets/fortune-1000/sector.jpg" alt="Tableau treemap of Fortune 1000 company counts by sector" width="1790" height="1275">
+</a>
+<figcaption>Financials represented 16.2% of the dataset. <span>Select chart to enlarge.</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="finding" id="states">
+<div class="wrap">
+<div data-label="03 / STATES">
+<h2>Where were the companies concentrated?</h2>
+<p>California had 121 companies, Texas had 95, and New York had 89. Together, these states accounted for 305 companies, or 30.5% of the dataset.</p>
+</div>
+<figure>
+<a href="../assets/fortune-1000/states.jpg" aria-label="Enlarge chart">
+<img src="../assets/fortune-1000/states.jpg" alt="Tableau filled map of company counts by state" width="1790" height="1275">
+</a>
+<figcaption>Darker blue indicates a higher company count. Map attribution appears in the original view. <span>Select chart to enlarge.</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="finding" id="margin">
+<div class="wrap">
+<div data-label="04 / MARGIN">
+<h2>How did margins vary among the top 100?</h2>
+<p>The scatterplot pairs Fortune rank with profit margin and uses color to distinguish sectors. Pfizer’s margin was 31.45%, just 0.53 percentage points below Berkshire Hathaway’s 31.98%. Yet Berkshire earned about five times as much total profit.</p>
+</div>
+<figure>
+<a href="../assets/fortune-1000/margin.jpg" aria-label="Enlarge chart">
+<img src="../assets/fortune-1000/margin.jpg" alt="Tableau scatterplot of profit margin and rank among the top 100 companies" width="1790" height="1275">
+</a>
+<figcaption>Profit margins are shown as decimals. For example, 0.30 represents 30%. <span>Select chart to enlarge.</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="intro">
+<div class="wrap lesson">
+<h2>Which measure would I use?</h2>
+<p>Apple earned more than three times Pfizer’s profit, yet Apple kept about 21 cents of each revenue dollar compared with Pfizer’s 31 cents. I’d use total profit to compare earnings and margin to compare how much of each dollar a company kept.</p>
+<p>The sector and state views count companies. A larger share of headquarters alone tells us little about a state’s share of total earnings.</p>
+<a href="#profit">Revisit the profit chart ↑</a>
+</div>
+</section>
+</main>
+<dialog aria-label="Full chart">
+<button>Close ×</button>
+<img alt="">
+</dialog>
+<footer>
+<div class="wrap">
+<p>Data source <cite>fortune-1000-2021.csv</cite>, as used in the course Tableau workbook.</p>
+<p>Visuals from the original Tableau worksheets.</p>
+</div>
+</footer>
+</body>
+</html>
