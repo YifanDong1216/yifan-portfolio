@@ -306,3 +306,25 @@ article:nth-of-type(even) .preview img { transform:rotate(3deg) }
     .reveal { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 30% }
   }
 }
+
+.about .profile,.about .notebook { overflow-wrap:anywhere }
+.about main { overflow-x:clip }
+.notebook strong,.timeline small { display:block }
+.timeline { margin:0 0 0 9px;padding:0 0 0 22px;border-left:2px solid;list-style:none;font-size:18px;line-height:1.6 }
+.timeline li { position:relative }
+.timeline li::before { content:"";position:absolute;left:-31px;top:4px;width:12px;height:12px;border:2px solid;border-radius:50%;background:var(--orange) }
+.timeline li+li,.courses p+p { margin-top:26px }
+.timeline small { font-weight:700;letter-spacing:.04em }
+.timeline p { margin:8px 0;font-size:17px }
+.tools details { padding:14px 0;border-bottom:1px solid;font-size:19px }
+.tools summary { cursor:pointer;font-weight:700 }
+.tools summary:hover { text-decoration:underline }
+.tools p { margin-top:10px }
+.little,.creative { display:flex;flex-direction:column;gap:16px }
+.little a { display:flex;align-items:center;gap:12px }
+.little img { object-fit:contain }
+.creative { border-top:1px solid;padding-top:42px }
+.creative a { font-size:clamp(17px,2vw,24px);text-decoration:underline;text-underline-offset:4px }
+.hobbies .series-note { min-height:5em }
+.hobbies :is(.series-note,#cafe p,.looks p) { padding-inline:16px }
+.hobbies .looks .look-note { font-size:16px;padding:0 }

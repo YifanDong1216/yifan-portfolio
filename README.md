@@ -14,12 +14,22 @@ This ACCY 593 portfolio introduces my work through business questions and intera
 
 [Read the case study](projects/fortune-1000.html) to compare company profits, margins, sectors and headquarters locations. Select any of the four findings to jump to its chart.
 
-## View or update the portfolio
+## Retail pricing at AWG
 
-Open `index.html` in a browser. No build or installation is required.
+[Explore the team analysis](projects/awg-retail-pricing.html) and my work on Prepared Foods.
 
-Each project is an independent `article` in [projects.html](projects.html). Repeat one for each confirmed project, updating the linked preview, alternative text, tools, title, business question, approach, finding and links. Numbering and alternating layouts are automatic.
+## Digital HR in smaller firms
 
-For a detail page under `projects/`, follow the navigation and relative paths in `projects/fortune-1000.html`. Load `../theme.js` before the stylesheets, `../portfolio.css` after page styles and `../site.js` with defer. The theme defaults to day and remembers the visitor’s selection in local storage. Reuse the paired avatar images with the `avatar` class for theme switching.
+[Read my undergraduate thesis findings](projects/graduation-thesis.html) from 182 survey responses and five interviews.
 
-For GitHub Pages, merge into main and choose **Settings → Pages → Deploy from a branch → main → / (root) → Save**.
+## Costa Coffee beyond the UK
+
+[Compare the China and US strategies](projects/cambridge-business-strategy.html) I proposed during the Cambridge Business Strategy Study Programme.
+
+## Creative work
+
+[Travel photography](hobbies.html#lens) · [Café journal](hobbies.html#cafe) · [Dance lookbook](hobbies.html#looks)
+
+[Visit my portfolio](https://yifandong1216.github.io/yifan-portfolio/) or [get in touch](contact.html).
+
+I built this site with Codex using HTML, CSS and JavaScript. GitHub Pages serves the static site directly.
