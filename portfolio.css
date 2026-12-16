@@ -222,9 +222,17 @@ body.about main { width:100%; padding-bottom:0 }
 .profile { grid-template-columns:1.35fr 1fr; padding-bottom:clamp(62px,8vw,126px) }
 .profile p { font-size:clamp(19px,2vw,28px); line-height:1.52 }
 .portrait { position:relative; width:95%; max-width:420px; justify-self:center }
-.portrait::before { content:""; position:absolute; inset:5%; background:var(--butter); border-radius:61% 39% 52% 48% / 49% 49% 51% 51%; transform:rotate(15deg) }
-.portrait .avatar { position:relative; width:100%; transform:rotate(6deg) }
-.portrait svg { position:absolute; inset:0 }
+.switch-photo {
+  position:relative; display:block; width:100%; aspect-ratio:4/5;
+  background:var(--cream); border:8px solid var(--cream); overflow:hidden;
+  border-radius:46% 46% 8px 8px / 32% 32% 8px 8px; cursor:pointer;
+}
+.switch-photo img { position:absolute; width:100%; inset:auto 0 0; height:100%; object-fit:cover; object-position:50% 76% }
+.switch-photo img+img { opacity:0; width:133%; left:-33%; height:142%; bottom:-2%; object-position:66% 50% }
+.switch-photo[aria-pressed=true] img+img { opacity:1 }
+@media(hover:hover) { .switch-photo:hover img+img { opacity:1 } }
+@media(prefers-reduced-motion:no-preference) { .switch-photo img { transition:opacity .5s ease } }
+.portrait p { text-align:center; font:italic 650 17px Raleway,sans-serif; transform:rotate(-3deg); margin-top:18px }
 .notebook { background:var(--cream); padding:4vw 0 6vw }
 .notebook>div { grid-template-columns:1fr 1.25fr; gap:15px 5vw; padding:clamp(32px,4vw,72px) 0 }
 .notebook>div+div { border-top:1px solid currentColor }
@@ -273,6 +281,28 @@ article:nth-of-type(even) .preview img { transform:rotate(3deg) }
 }
 @media(prefers-reduced-motion:no-preference) {
   .preview img { transition:transform .45s }
-  .switching :is(.notebook,.preview),.switching .portrait::before { transition:background-color .55s }
+  .switching :is(.notebook,.preview) { transition:background-color .55s }
 }
 .preview.awg-preview { background:var(--sage) }
+
+/* Pair the theme symbol with the destination mode. */
+.pill .theme:not([hidden]) {
+  display:flex; align-items:center; gap:4px; width:auto;
+  padding:4px 12px 4px 5px; font-size:14px;
+}
+.pill .theme svg { width:34px }
+.pill .theme::after { content:"Night" }
+[data-theme=night] .pill .theme::after { content:"Day" }
+.pill .theme::after { min-width:37px }
+@media(max-width:760px) {
+  .pill .theme:not([hidden]) { padding:3px 8px; font-size:13px }
+  .pill .theme svg { width:26px }
+  .pill .brand { font-size:21px; gap:0 }
+  .pill .brand .avatar { width:40px }
+  .pill { gap:3px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .reveal { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 30% }
+  }
+}

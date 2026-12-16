@@ -36,6 +36,7 @@ const toggle = document.querySelector('.theme');
 function displayTheme(night) {
   root.dataset.theme = night ? 'night' : 'day';
   toggle.setAttribute('aria-pressed', String(night));
+  toggle.title = night ? "Switch to day mode" : "Switch to night mode";
 }
 
 toggle.hidden = false;
@@ -60,4 +61,9 @@ window.addEventListener('pageshow', event => {
       displayTheme(localStorage.getItem('portfolio-theme') === 'night');
     } catch { /* Keep the current theme. */ }
   }
+});
+
+const portrait = document.querySelector('.switch-photo');
+portrait?.addEventListener('click', () => {
+  portrait.setAttribute('aria-pressed', String(portrait.getAttribute('aria-pressed') !== 'true'));
 });

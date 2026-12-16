@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="portfolio.css">
   <script defer src="site.js"></script>
   <script defer src="motion.js"></script>
+  <link rel="stylesheet" href="contact.css">
+  <script defer src="contact.js"></script>
 </head>
 <body class="contact">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,8 +37,47 @@
     </div>
   </nav>
   <main id="main">
-  <h1>Contact</h1>
-  <p>Contact link coming soon.</p>
+    <div class="invitation">
+      <h1>Say hi<span>.</span></h1>
+      <img src="assets/illustrations/contact.svg" alt="" width="240" height="200">
+      <p>Replies here are automated. Your messages stay on this screen and are never sent or saved.</p>
+      <button id="skip-chat" hidden>Skip chat and show email</button>
+      <noscript><a href="mailto:yifand12@illinois.edu">yifand12@illinois.edu</a></noscript>
+    </div>
+    <section class="chat" aria-labelledby="chat-name">
+      <div class="identity"><span class="avatar" aria-hidden="true">
+        <img src="assets/memoji/memoji-day.png" alt="">
+        <img src="assets/memoji/memoji-night.png" alt="">
+      </span><h2 id="chat-name">Yifan</h2></div>
+      <div class="conversation" role="log" aria-label="Automated conversation">
+        <p>Hey, I'm Yifan! 👋</p>
+        <p>Thanks for stopping by my little corner of the internet.</p>
+        <p>Want to get in touch?</p>
+      </div>
+      <div id="composer" hidden>
+        <div class="suggestions">
+          <button>Hi Yifan!</button>
+          <button>Let's connect!</button>
+          <button>I'd love to collaborate.</button>
+          <button>Can I get your email?</button>
+        </div>
+        <form autocomplete="off">
+          <input aria-label="Your message" placeholder="Type a message…" maxlength="500" required spellcheck="false">
+          <button aria-label="Send to automated chat">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M16 26V6M7 15L16 6L25 15"/></svg>
+          </button>
+        </form>
+        <small>Say hi to unlock my email ✨</small>
+      </div>
+      <div id="answer" hidden role="region" aria-label="Email Yifan">
+        <p id="address">I'd love to hear from you! You can reach me at <strong>yifand12@illinois.edu</strong>.</p>
+        <div class="actions">
+          <button id="copy" aria-describedby="address">Copy Email</button>
+          <a href="mailto:yifand12@illinois.edu">Send Email</a>
+        </div>
+        <small role="status"></small>
+      </div>
+    </section>
   </main>
 </body>
 </html>
