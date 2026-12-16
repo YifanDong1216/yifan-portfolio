@@ -55,3 +55,17 @@ footer { border-top:1px solid var(--line); flex-wrap:wrap; gap:12px }
 }
 .links i { display:inline-block; width:11px; height:11px; border-top:2px solid; border-right:2px solid; position:relative }
 .links i::after { content:''; position:absolute; right:0; top:-1px; width:14px; height:2px; background:currentColor; transform-origin:right; transform:rotate(-45deg) }
+
+@font-face {
+  font-family: "Black Ops One";
+  src: url("./fonts/BlackOpsOne-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+:root { --heading-font: "Black Ops One", "Raleway", Arial, sans-serif }
+:is(h1,h2,h3,h4,h5,h6,.logo) {
+  font-family: var(--heading-font);
+  font-weight: 400;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
