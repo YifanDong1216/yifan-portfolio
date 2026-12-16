@@ -228,7 +228,7 @@ body.about main { width:100%; padding-bottom:0 }
   border-radius:46% 46% 8px 8px / 32% 32% 8px 8px; cursor:pointer;
 }
 .switch-photo img { position:absolute; width:100%; inset:auto 0 0; height:100%; object-fit:cover; object-position:50% 76% }
-.switch-photo img+img { opacity:0; width:133%; left:-30%; height:142%; bottom:-7%; object-position:66% 50% }
+.switch-photo img+img { opacity:0; width:133%; left:-33%; height:142%; bottom:-2%; object-position:66% 50% }
 .switch-photo[aria-pressed=true] img+img { opacity:1 }
 @media(hover:hover) { .switch-photo:hover img+img { opacity:1 } }
 @media(prefers-reduced-motion:no-preference) { .switch-photo img { transition:opacity .5s ease } }
