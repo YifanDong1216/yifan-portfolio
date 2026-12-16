@@ -62,3 +62,8 @@ window.addEventListener('pageshow', event => {
     } catch { /* Keep the current theme. */ }
   }
 });
+
+const portrait = document.querySelector('.switch-photo');
+portrait?.addEventListener('click', () => {
+  portrait.setAttribute('aria-pressed', String(portrait.getAttribute('aria-pressed') !== 'true'));
+});
