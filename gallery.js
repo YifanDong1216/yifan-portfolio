@@ -41,6 +41,7 @@ controls.firstElementChild.onclick = () => selectPhoto(current - 1);
 controls.lastElementChild.onclick = () => selectPhoto(current + 1);
 
 function browse(element, change) {
+  element.addEventListener("dragstart", event => event.preventDefault());
   element.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
@@ -58,7 +59,7 @@ function browse(element, change) {
     start = null;
     if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy)) return;
     element.addEventListener('click', suppress, {capture:true, once:true});
-    setTimeout(() => element.removeEventListener('click', suppress, true), 350);
+    setTimeout(() => element.removeEventListener('click', suppress, true), 0);
     change(dx < 0 ? 1 : -1);
   });
   function suppress(event) {

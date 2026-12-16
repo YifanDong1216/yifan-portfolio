@@ -21,7 +21,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
   }, {rootMargin:'0px 0px -4% 0px'})
   document.querySelectorAll('article,.stats a,.finding figure,.finding .wrap>div,.lesson,#about img').forEach(el=>observer.observe(el))
 }
-const box=document.querySelector('dialog')
+const box=document.querySelector('.case dialog')
 if(box && box.showModal){
   document.querySelectorAll('figure a').forEach(a=>a.onclick=e=>{
     e.preventDefault()
