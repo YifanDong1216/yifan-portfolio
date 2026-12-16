@@ -276,3 +276,25 @@ article:nth-of-type(even) .preview img { transform:rotate(3deg) }
   .switching :is(.notebook,.preview),.switching .portrait::before { transition:background-color .55s }
 }
 .preview.awg-preview { background:var(--sage) }
+
+/* Pair the theme symbol with the destination mode. */
+.pill .theme:not([hidden]) {
+  display:flex; align-items:center; gap:4px; width:auto;
+  padding:4px 12px 4px 5px; font-size:14px;
+}
+.pill .theme svg { width:34px }
+.pill .theme::after { content:"Night" }
+[data-theme=night] .pill .theme::after { content:"Day" }
+.pill .theme::after { min-width:37px }
+@media(max-width:760px) {
+  .pill .theme:not([hidden]) { padding:3px 8px; font-size:13px }
+  .pill .theme svg { width:26px }
+  .pill .brand { font-size:21px; gap:0 }
+  .pill .brand .avatar { width:40px }
+  .pill { gap:3px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .reveal { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 30% }
+  }
+}
