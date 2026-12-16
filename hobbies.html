@@ -11,6 +11,8 @@
   <script defer src="motion.js"></script>
   <link rel="stylesheet" href="hobbies.css">
   <script defer src="gallery.js"></script>
+  <link rel="stylesheet" href="dance.css">
+  <script defer src="dance.js"></script>
 </head>
 <body class="hobbies">
   <a class="skip" href="#main">Skip to content</a>
@@ -140,6 +142,70 @@
       <div class="journal-controls" hidden>
         <button aria-label="Scroll café journal back">←</button>
         <button aria-label="Scroll café journal forward">→</button>
+      </div>
+    </section>
+    <section id="dance">
+      <div class="story reveal">
+        <div>
+          <small>03 / Dance</small>
+          <h2>In Motion</h2>
+        </div>
+        <div>
+          <p>I started dancing in college, taking hip-hop classes at local studios and practicing on campus. I love feeling the beat and finding a way to express it through movement.</p>
+          <p>My favorite part is repeating the same choreography until I can feel the difference. And as a BTS fan, I love learning their routines.</p>
+        </div>
+      </div>
+      <div class="player experience">
+        <div class="deck reveal">
+          <div class="turntable" aria-hidden="true">
+            <div class="record"><div class="sticker">YD<br><span>01</span></div></div>
+            <div class="arm"></div>
+            <div class="levels"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="now" aria-live="polite"></div>
+          <div class="controls">
+            <button aria-label="Previous track">←</button>
+            <button id="spin" aria-pressed="false">Spin record</button>
+            <button aria-label="Next track">→</button>
+          </div>
+          <p>Visual turntable only. No audio plays here.</p>
+          <a id="listen" hidden>Find on Spotify ↗</a>
+        </div>
+        <div>
+          <h3>On Repeat</h3>
+          <ol class="tracks">
+            <li><a href="https://open.spotify.com/search/Loyal%20Chris%20Brown"><b>Loyal</b> <span>Chris Brown</span></a></li>
+            <li><a href="https://open.spotify.com/search/Ayo%20Chris%20Brown%20%26%20Tyga"><b>Ayo</b> <span>Chris Brown &amp; Tyga</span></a></li>
+            <li><a href="https://open.spotify.com/search/Killin%27%20It%20Girl%20j-hope"><b>Killin&#x27; It Girl</b> <span>j-hope</span></a></li>
+            <li><a href="https://open.spotify.com/search/Hey%20Daddy%20%28Daddy%27s%20Home%29%20Usher"><b>Hey Daddy (Daddy&#x27;s Home)</b> <span>Usher</span></a></li>
+            <li><a href="https://open.spotify.com/search/GIRLS%20The%20Kid%20LAROI"><b>GIRLS</b> <span>The Kid LAROI</span></a></li>
+            <li><a href="https://open.spotify.com/search/Push%20Connor%20Price%20%26%20Nic%20D"><b>Push</b> <span>Connor Price &amp; Nic D</span></a></li>
+            <li><a href="https://open.spotify.com/search/So%20Sick%20Ne-Yo"><b>So Sick</b> <span>Ne-Yo</span></a></li>
+          </ol>
+        </div>
+      </div>
+      <div class="film experience">
+        <h3>Moves That Inspire Me</h3>
+        <p>Some of my favorites are 1MILLION Dance Studio, Hasumi, Kiko, and Kyoka. These are routines I love watching, performed by others.</p>
+        <div class="strip reveal">
+          <a href="https://www.youtube.com/watch?v=27gG5-ibgkU"><img loading="lazy" src="assets/illustrations/sneaker.svg" alt=""><span>01 · Watch on YouTube</span></a>
+          <a href="https://www.youtube.com/watch?v=i3qVNzaSzbI"><img loading="lazy" src="assets/illustrations/cassette.svg" alt=""><span>02 · Watch on YouTube</span></a>
+          <a href="https://www.douyin.com/video/7676847761472390129"><img loading="lazy" src="assets/illustrations/headphones.svg" alt=""><span>03 · Watch on Douyin</span></a>
+        </div>
+      </div>
+      <div class="looks experience">
+        <h3>Dance OOTD</h3>
+        <p>What I wear when I move.</p>
+        <div class="stage" role="group" aria-label="Dance outfits">
+          <button data-title="Monochrome Moves"><img draggable="false" loading="lazy" src="assets/looks/0.webp" width="512" height="1024" alt="Black jacket and white cargo pants"></button>
+          <button data-title="Blue Energy"><img draggable="false" loading="lazy" src="assets/looks/1.webp" width="512" height="1024" alt="Oversized blue tee and wide-leg denim"></button>
+          <button data-title="Jersey Days"><img draggable="false" loading="lazy" src="assets/looks/2.webp" width="512" height="1024" alt="Jersey and star-print trousers"></button>
+        </div>
+        <div class="controls">
+          <button aria-label="Previous outfit">←</button>
+          <div aria-live="polite"><small></small><h4></h4></div>
+          <button aria-label="Next outfit">→</button>
+        </div>
       </div>
     </section>
   </main>
