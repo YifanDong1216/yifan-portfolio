@@ -1,3 +1,10 @@
+const seriesNotes = {
+  China: "01 / I photographed blossoms, tiled roofs and ivy. I framed each detail against a wall or the sky to bring out its color.",
+  "United Kingdom": "02 / I paired wide views of the chalk cliffs with quieter moments on a pavement and a pebble beach. The people in the frames give the landscape a human scale.",
+  Malaysia: "03 / I photographed the coast around dusk. I used the outlines of trees and a hammock to frame the last light on the water.",
+  California: "04 / I followed the afternoon light from a Ferris wheel and breaking waves to desert boulders, looking for shapes that stood out against the sky.",
+  Chicago: "05 / I photographed the skyline across the water, from above and at street level. I wanted to see how the city changes when daylight gives way to artificial light."
+};
 const flow = document.querySelector('.flow');
 const photos = [...flow.children];
 const places = document.querySelector('.places');
@@ -23,6 +30,7 @@ function selectPhoto(index) {
   for (const button of places.children) {
     button.setAttribute('aria-pressed', String(button.textContent === place));
   }
+  document.querySelector('.series-note').textContent = seriesNotes[place];
   controls.querySelector('h3').textContent = place;
   controls.querySelector('p').textContent = note;
   controls.querySelector('output').textContent = String(current + 1).padStart(2, '0') + ' / ' + photos.length;

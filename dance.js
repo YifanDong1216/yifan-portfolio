@@ -50,6 +50,11 @@ function showOutfit(index) {
     item.setAttribute('aria-pressed', String(i === activeLook));
   });
   looks.querySelector('small').textContent = 'Look 0' + (activeLook + 1);
+  looks.querySelector('.look-note').textContent = [
+    'I layered a cropped black jacket over a long white jersey to echo the white cargo pants.',
+    'I paired an oversized blue tee with wide-leg denim for a loose silhouette in two shades of blue.',
+    'I mixed a numbered jersey with star-print trousers, keeping both pieces in light colors.'
+  ][activeLook];
   looks.querySelector('h4').textContent = outfits[activeLook].dataset.title;
 }
 outfits.forEach((button, i) => button.onclick = () => showOutfit(i));
